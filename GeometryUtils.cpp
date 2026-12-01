@@ -1,0 +1,56 @@
+//
+// Created by Christopher Vaughn on 11/23/26.
+//
+/**
+ * @file GeometryUtils.cpp
+ * @brief Implements the geometry utility functions.
+ *
+ * This file contains the function definitions for calculating the areas
+ * of squares, rectangles, and circles. It is responsible for
+ * validating input and throwing exceptions on invalid data.
+ *
+ * @Author: Henoc Kabeya
+ * @Date: 23 November 2026
+ */
+
+#include "GeometryUtils.h"
+#include <iostream>
+#include <stdexcept>    // For std::invalid_argument
+#include <string>       // For std::to_string
+
+using namespace std;
+
+/**
+ * @brief Calculates the area of a square.
+ */
+double calculateArea(double side) {
+    if (side <= 0) {
+        throw std::invalid_argument("Side cannot be zero or negative: " + std::to_string(side));
+    }
+
+    return side * side;
+}
+
+/**
+ * @brief Calculates the area of a rectangle (Overloaded).
+ */
+double calculateArea(double length, double width) {
+    if (length <= 0 || width <= 0) {
+        throw std::invalid_argument("Invalid dimensions for rectangle: " +
+                                    std::to_string(length) + ", " + std::to_string(width));
+    }
+
+    return length * width;
+}
+
+/**
+ * @brief Calculates the area of a circle.
+ */
+double calculateCircleArea(double radius) {
+    if (radius <= 0) {
+        throw std::invalid_argument("Radius cannot be zero or negative: " + std::to_string(radius));
+    }
+
+    const double PI = 3.1415926535; // A more precise PI
+    return PI * radius * radius;
+}
